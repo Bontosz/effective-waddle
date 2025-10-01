@@ -8,9 +8,8 @@ def Lista():
     dane_Cur = api_Cur.json()
     for klucz_Cur, wynik_Cur in dane_Cur.items():
         print (klucz_Cur, wynik_Cur)
-#        print("\033[91m{klucz}\033[0m\033[91m{wynik}\033[0m".format(klucz = klucz_Cur, wynik = wynik_Cur)) cos poszlo nie tak
 
-
+#tutaj tutaj api przelicza
 def Przeliczanie(ilosc, zCzego, naCo):
     url = "https://api.frankfurter.app/latest?amount={ilosc1}&from={z}&to={na}".format(ilosc1 = ilosc, z = zCzego, na = naCo)
     dane = requests.get(url).json()
@@ -23,14 +22,16 @@ if pytanie == 'T':
     input("Naciśnij Enter, aby kontynuować...")
     os.system('cls')
 
-
+#pyta o jaka walute do przeliczenia
 zCzego = input("z jakiej waluty przliczyc: ").upper()
+#pyta na jaka walute chce uzytkownik przeliczyc 
 naCo = input("na jaka walute chcesz przeliczyc: ").upper()
 os.system('cls')
-
+#tutaj pyta o ilosc
 ilosc = float(input("podaj ilosc waluty: "))
 os.system('cls')
 
-
+#tutaj wyswietla wynik
 wynik = Przeliczanie(ilosc, zCzego, naCo)
 print(wynik)
+
